@@ -1,8 +1,13 @@
-import React from 'react'
+import PostList from "../components/PostList"
+import {Link} from "react-router-dom"
 
 function Home(){
     return(
-        <h1>Home Page</h1>
+        <div>
+            <h1>Blog App</h1>
+            <Link to="/create">+Create Post</Link>
+            <PostList/>
+        </div>
     )
 }
 
