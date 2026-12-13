@@ -10,7 +10,7 @@ function App(){
         <Routes>
             <Route path="/" element={<Home/>}></Route>
             <Route path="/create" element={<CreatePost/>}></Route>
-            <Route path="/edit:id" element={<EditPost/>}></Route>
+            <Route path="/edit/:id" element={<EditPost/>}></Route>
         </Routes>
         </BrowserRouter>
     )

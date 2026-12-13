@@ -27,7 +27,7 @@ function CreatePost(){
         } catch {
             setError("Failed to create post");
         }finally{
-            submitting(false);
+            setSubmitting(false);
         }
     }
 
@@ -35,27 +35,32 @@ function CreatePost(){
         <div>
             <form onSubmit={handleSubmit}>
                 <h2>Create New Post</h2>
+                {error && (<p>{error}</p>)}
                 <div>
                     <label>Title</label>
                     <input type="text"
                     name="title"
-                    placeholder="Enter Post Title"/>
-                    onChange={handleChange}
+                    placeholder="Enter Post Title"
+                    onChange={handleChange}/>
                 </div>
-                 <div>
+                <div>
                     <label>Content</label>
                     <input type="text"
                     name="content"
-                    placeholder="Enter Post Content"/>
-                    onChange={handleChange}
+                    placeholder="Enter Post Content"
+                    onChange={handleChange}/>
+                </div>
                  <div>
                     <label>Author</label>
                     <input type="text"
                     name="author"
-                    placeholder="Enter Your Name"/>
-                    onChange={handleChange}
+                    placeholder="Enter Your Name"
+                    onChange={handleChange}/>
                 </div>
-                </div>
+                    <button type="submit">
+                        {submitting ? "Publishing..." : "Publish Post"}
+
+                    </button>
             </form>
         </div>
     )

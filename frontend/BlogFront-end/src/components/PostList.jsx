@@ -1,5 +1,5 @@
-import { getPost, deletePost } from "../services/api";
-import { useState, useEffect, use } from "react";
+import { getPosts, deletePost } from "../services/api";
+import { useState, useEffect } from "react";
 import {Link} from "react-router-dom"
 
 function PostList(){
