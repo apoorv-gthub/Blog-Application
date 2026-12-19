@@ -1,114 +1,67 @@
-# Blog Application
+<h1 align="center">📝 Blog Application</h1>
 
-A full-stack blogging platform built with **Spring Boot, React and MySQL**.
+<p align="center">
+  A simple blog app to create, edit and delete posts, built with Java and Spring Boot.
+</p>
 
-The goal of this project is to build a complete web application while getting hands-on experience with REST APIs, backend architecture, database integration and frontend development.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+</p>
 
-## Tech Stack
+---
 
-**Backend**
-- Java
-- Spring Boot
-- Spring Data JPA / Hibernate
-- MySQL
-- Maven
-- Lombok
+## 📸 Screenshots
 
-**Frontend**
-- React
-- JavaScript
-- HTML & CSS
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Home page" width="90%">
+</p>
 
-## Project Structure
+<p align="center">
+  <img src="docs/screenshots/create-post.png" alt="Create post" width="44%">
+  &nbsp;
+  <img src="docs/screenshots/edit-post.png" alt="Edit post" width="44%">
+</p>
 
-```text
-Blog-Application/
-│
-├── src/
-│   └── main/
-│       ├── java/
-│       └── resources/
-│
-├── frontend/
-│   └── BlogFront-end/
-│
-├── pom.xml
-└── README.md
-```
+## ✨ Features
 
-## Getting Started
+- ✍️ Create posts with a title, content and author
+- 📰 View all posts on the home page
+- ✏️ Edit existing posts with a pre-filled form
+- 🗑️ Delete posts
+- 📱 Clean, responsive layout
 
-### Prerequisites
+## 🛠️ Tech Stack
 
-- Java (compatible with the configured Spring Boot version)
-- Maven
-- MySQL
-- Node.js and npm
+- **Backend:** Java, Spring Boot, Spring Data JPA
+- **Database:** MySQL
+- **Frontend:** HTML, CSS, JavaScript
+- **Build tool:** Maven
 
-### 1. Clone the repository
+## 🚀 Run Locally
 
 ```bash
 git clone https://github.com/apoorv-gthub/Blog-Application.git
 cd Blog-Application
 ```
 
-### 2. Configure the database
+Create a MySQL database and set your credentials in `src/main/resources/application.properties`:
 
-Create a MySQL database and configure your database credentials in:
-
-`src/main/resources/application.properties`
-
-Keep credentials in environment variables rather than committing passwords to GitHub.
-
-### 3. Run the backend
-
-```bash
-./mvnw spring-boot:run
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/blog_db
+spring.datasource.username=your_username
+spring.datasource.password=your_password
 ```
 
-On Windows:
+Start the app:
 
 ```bash
-mvnw.cmd spring-boot:run
+mvn spring-boot:run
 ```
 
-### 4. Run the frontend
-
-Open another terminal:
-
-```bash
-cd frontend/BlogFront-end
-npm install
-npm run dev
-```
-
-## Development Goals
-
-This project is being developed as a practical exercise in full-stack application development.
-
-Areas of continued development include:
-
-- Authentication and authorization
-- Blog management and content organization
-- API validation and exception handling
-- Responsive frontend experience
-- Automated testing
-- Deployment and production configuration
-
-## What I'm Learning
-
-- Building RESTful APIs using Spring Boot.
-- Connecting React applications to backend services.
-- Managing relational data using JPA and MySQL.
-- Structuring a full-stack application.
-- Debugging and integrating frontend and backend components.
-
-## Author
-
-**Apoorv Arvind Lambe**
-
-[GitHub](https://github.com/apoorv-gthub) · [LinkedIn](https://www.linkedin.com/in/apoorv-lambe-91b21b31a)
+Open `http://localhost:8080`.
 
 ---
 
-*Built to learn, experiment and get better at building software.*
+<p align="center">Built by <a href="https://github.com/apoorv-gthub">Apoorv Lambe</a></p>
