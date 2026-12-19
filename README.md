@@ -15,13 +15,13 @@
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="Home page" width="90%">
+  <img src="blog-homepage-clean.png" alt="Home page" width="90%">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/create-post.png" alt="Create post" width="44%">
+  <img src="blog-create-post-clean.png" alt="Create post" width="44%">
   &nbsp;
-  <img src="docs/screenshots/edit-post.png" alt="Edit post" width="44%">
+  <img src="blog-edit-post-clean.png" alt="Edit post" width="44%">
 </p>
 
 ## ✨ Features
