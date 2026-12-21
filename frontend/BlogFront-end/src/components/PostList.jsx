@@ -23,7 +23,6 @@ function PostList() {
     if (!window.confirm("Are you sure you want to delete this post?")) return;
     try {
       await deletePost(id);
-      // ✅ Optimistic UI — no need to re-fetch
       setPosts((prev) => prev.filter((p) => p.id !== id));
     } catch (err) {
       alert("Failed to delete post.");
@@ -34,30 +33,37 @@ function PostList() {
     loadPosts();
   }, []);
 
-  if (loading) return <p className="text-center mt-10 text-gray-500">Loading posts...</p>;
-  if (error)   return <p className="text-center mt-10 text-red-500">{error}</p>;
-  if (!posts.length) return <p className="text-center mt-10 text-gray-400">No posts yet.</p>;
+  if (loading) return <p className="text-center mt-10 italic text-[#9A7D5A]">Loading posts...</p>;
+  if (error)   return <p className="text-center mt-10 font-sans text-sm text-[#B4442C]">{error}</p>;
+  if (!posts.length) return <p className="text-center mt-10 italic text-[#9A7D5A]">No posts yet.</p>;
 
   return (
-    <div className="mt-6 grid gap-6">
+    <div className="divide-y divide-[#E3D5BD]">
       {posts.map((post) => (
-        <div key={post.id} className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">{post.title}</h2>
-          <p className="text-gray-600 mb-4 line-clamp-3">{post.content}</p>
-          <p className="text-sm text-gray-400 mb-4">✍️ By {post.author}</p>
+        <article key={post.id} className="py-7">
+          <h2 className="text-2xl font-bold leading-snug mb-2">{post.title}</h2>
+          <p className="text-[#5C4A36] leading-relaxed line-clamp-3">{post.content}</p>
 
-          <div className="flex justify-between items-center">
-            <Link to={`/edit/${post.id}`} className="bg-yellow-400 hover:bg-yellow-500 text-sm px-4 py-2 rounded-lg transition">
-              ✏️ Edit
-            </Link>
-            <button
-              onClick={() => handleDelete(post.id)}
-              className="bg-red-500 hover:bg-red-600 text-white text-sm px-4 py-2 rounded-lg transition"
-            >
-              🗑️ Delete
-            </button>
+          <div className="flex justify-between items-center mt-4">
+            <p className="font-sans text-sm text-[#9A7D5A]">By {post.author}</p>
+
+            <div className="flex items-center gap-3 font-sans text-sm">
+              <Link
+                to={`/edit/${post.id}`}
+                className="text-[#7A5B3F] hover:text-[#C25E3A] hover:underline transition"
+              >
+                Edit
+              </Link>
+              <span className="text-[#E3D5BD]">·</span>
+              <button
+                onClick={() => handleDelete(post.id)}
+                className="text-[#9A7D5A] hover:text-[#B4442C] hover:underline transition"
+              >
+                Delete
+              </button>
+            </div>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   );
