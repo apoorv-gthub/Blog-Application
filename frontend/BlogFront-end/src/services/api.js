@@ -1,6 +1,6 @@
 import axios from "axios"
 
-const API="/api/posts";
+const API=`${import.meta.env.VITE_API_URL||""}/api/posts`;
 
 export const getPosts=()=>axios.get(API);
 
